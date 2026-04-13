@@ -1,0 +1,365 @@
+/* =============================================
+   PLAN DETAILS — Route Story Timeline
+   ============================================= */
+
+:root {
+    --status-green: #10b981;
+    --status-amber: #f59e0b;
+    --status-red: #ef4444;
+    --status-blue: #3b82f6;
+    --timeline-color: #cbd5e1;
+    --card-bg: #ffffff;
+}
+
+.timeline-page {
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.timeline-loading {
+    text-align: center;
+    padding: 4rem;
+}
+
+/* ===== Floating Header ===== */
+.timeline-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 12px var(--spacing-xl);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-header-content {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.timeline-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.timeline-back-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.timeline-header-info {
+    margin-left: var(--spacing-lg);
+}
+.timeline-header-info h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+.timeline-header-meta {
+    display: flex;
+    gap: var(--spacing-lg);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.timeline-header-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.timeline-header-stats {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+.progress-stat {
+    width: 120px;
+}
+.progress-bar-wrapper {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+/* ===== Main Timeline Container ===== */
+.timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: var(--spacing-xl) auto;
+    padding: 0 var(--spacing-xl);
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--timeline-color);
+    transform: translateX(-50%);
+}
+
+.timeline-items {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Timeline Item (Node + Card) ===== */
+.timeline-item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    width: 50%;
+}
+
+/* Alternating sides */
+.timeline-item:nth-child(odd) {
+    align-self: flex-start;
+    padding-right: 60px;
+}
+.timeline-item:nth-child(even) {
+    align-self: flex-end;
+    padding-left: 60px;
+}
+
+/* Connector line from main timeline to node */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    width: 30px;
+    height: 3px;
+    background-color: var(--timeline-color);
+}
+.timeline-item:nth-child(odd)::after {
+    right: 30px;
+}
+.timeline-item:nth-child(even)::after {
+    left: 30px;
+}
+
+/* ===== Timeline Node (on the central line) ===== */
+.timeline-node {
+    position: absolute;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #f8fafc;
+    z-index: 1;
+    transition: transform 0.2s;
+}
+.timeline-item:hover .timeline-node {
+    transform: scale(1.1);
+}
+
+.timeline-item:nth-child(odd) .timeline-node {
+    right: -20px;
+    transform: translateX(50%);
+}
+.timeline-item:nth-child(even) .timeline-node {
+    left: -20px;
+    transform: translateX(-50%);
+}
+
+/* ===== Timeline Card ===== */
+.timeline-card {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--status-color);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.timeline-item:hover .timeline-card {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+.customer-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.status-label {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.customer-address {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0 0 12px 0;
+}
+
+.visit-time {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.visit-details {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.875rem;
+}
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+}
+.detail-item strong {
+    color: var(--text-main);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .timeline-header-stats {
+        display: none; /* Hide stats on medium screens for more space */
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline-container {
+        max-width: 100%;
+        padding: 0 16px;
+        margin-top: 20px;
+    }
+    .timeline-line {
+        left: 20px;
+        transform: translateX(0);
+    }
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        align-self: flex-end;
+        padding-left: 60px;
+        padding-right: 0;
+        justify-content: flex-start;
+    }
+    .timeline-item::after,
+    .timeline-item:nth-child(even)::after {
+        left: 20px;
+    }
+    .timeline-node,
+    .timeline-item:nth-child(even) .timeline-node {
+        left: 20px;
+        transform: translateX(-50%);
+    }
+    .timeline-header-content {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .timeline-header-info {
+        margin-left: 0;
+        order: 1;
+        flex-grow: 1;
+    }
+    .timeline-back-btn {
+        order: 2;
+    }
+    .timeline-header-stats {
+        display: flex;
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+        gap: var(--spacing-md);
+    }
+}
+@media (max-width: 480px) {
+    .stat-item:not(.progress-stat) span {
+        display: none;
+    }
+    .progress-stat {
+        width: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .plan-details-page {
+        padding: 1rem;
+    }
+
+    .plan-header-card,
+    .customer-card {
+        padding: 1rem;
+    }
+
+    .plan-header-top {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .plan-stats {
+        gap: 1rem;
+    }
+
+    .customer-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .customer-header-right {
+        text-align: left !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+    }
+}

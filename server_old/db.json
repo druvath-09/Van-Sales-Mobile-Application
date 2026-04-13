@@ -1,0 +1,399 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Rajesh Kumar",
+      "role": "Van Sales",
+      "password": "123"
+    },
+    {
+      "id": "u2",
+      "name": "Priya Sharma",
+      "role": "Van Sales",
+      "password": "123"
+    },
+    {
+      "id": "u3",
+      "name": "Suresh Reddy",
+      "role": "Van Sales",
+      "password": "123"
+    },
+    {
+      "id": "u4",
+      "name": "Vikram Singh",
+      "role": "Van Sales",
+      "password": "123"
+    },
+    {
+      "id": "u5",
+      "name": "Anita Desai",
+      "role": "Van Sales",
+      "password": "123"
+    }
+  ],
+  "companies": [
+    {
+      "id": "cmp1",
+      "name": "Loto Dubai Sales",
+      "code": "10000385"
+    },
+    {
+      "id": "cmp2",
+      "name": "Global Distributors",
+      "code": "10000386"
+    },
+    {
+      "id": "16de",
+      "name": "New Global Sales",
+      "code": "CMP999"
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "wh1",
+      "name": "Central Warehouse DXB",
+      "code": "WH001",
+      "companyId": "cmp1"
+    },
+    {
+      "id": "wh2",
+      "name": "Al Quoz Storage",
+      "code": "WH002",
+      "companyId": "cmp1"
+    },
+    {
+      "id": "wh3",
+      "name": "Abu Dhabi Main",
+      "code": "WH003",
+      "companyId": "cmp2"
+    },
+    {
+      "id": "c2f0",
+      "name": "North Warehouse",
+      "code": "WH999",
+      "companyCode": "CMP999"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "v1",
+      "name": "Toyota HiAce - DXB 1234",
+      "code": "DXB1234"
+    },
+    {
+      "id": "v2",
+      "name": "Nissan Urvan - DXB 5678",
+      "code": "DXB5678"
+    }
+  ],
+  "customers": [
+    {
+      "id": "c1",
+      "code": "CUST001",
+      "name": "Super Mart",
+      "address": "Road No.4, Kukatpally, Hyderabad",
+      "contactNumber": "9876543210",
+      "route": "Kukatpally Route",
+      "lat": 17.4837,
+      "lng": 78.4087
+    },
+    {
+      "id": "c2",
+      "code": "CUST002",
+      "name": "Daily Goods",
+      "address": "Road No.9, JNTU Road, Hyderabad",
+      "contactNumber": "9876543211",
+      "route": "Kukatpally Route",
+      "lat": 17.4948,
+      "lng": 78.3996
+    },
+    {
+      "id": "c3",
+      "code": "CUST003",
+      "name": "Fresh Point",
+      "address": "Plot 34, Jubilee Hills Check Post, Hyderabad",
+      "contactNumber": "9876543212",
+      "route": "Jubilee Hills Route",
+      "lat": 17.4326,
+      "lng": 78.4071
+    },
+    {
+      "id": "c4",
+      "code": "CUST004",
+      "name": "City Grocers",
+      "address": "Hitech City Main Road, Madhapur, Hyderabad",
+      "contactNumber": "9876543213",
+      "route": "Madhapur Route",
+      "lat": 17.4486,
+      "lng": 78.3908
+    },
+    {
+      "id": "c5",
+      "code": "CUST005",
+      "name": "Quick Stop",
+      "address": "DLF Cyber City, Gachibowli, Hyderabad",
+      "contactNumber": "9876543214",
+      "route": "Gachibowli Route",
+      "lat": 17.4401,
+      "lng": 78.3489
+    },
+    {
+      "id": "c6",
+      "code": "CUST006",
+      "name": "Metro General Store",
+      "address": "Begumpet Main Road, Hyderabad",
+      "contactNumber": "9876543215",
+      "route": "Begumpet Route",
+      "lat": 17.4447,
+      "lng": 78.4682
+    },
+    {
+      "id": "c7",
+      "code": "CUST007",
+      "name": "Balaji Supermarket",
+      "address": "Himayatnagar Street No. 5, Hyderabad",
+      "contactNumber": "9876543216",
+      "route": "Himayatnagar Route",
+      "lat": 17.408,
+      "lng": 78.4842
+    },
+    {
+      "id": "c8",
+      "code": "CUST008",
+      "name": "Ratnadeep Super Market",
+      "address": "Banjara Hills Road No. 12, Hyderabad",
+      "contactNumber": "9876543217",
+      "route": "Banjara Hills Route",
+      "lat": 17.4132,
+      "lng": 78.4413
+    },
+    {
+      "id": "c9",
+      "code": "CUST009",
+      "name": "Heritage Fresh",
+      "address": "Kondapur X Roads, Hyderabad",
+      "contactNumber": "9876543218",
+      "route": "Kondapur Route",
+      "lat": 17.464,
+      "lng": 78.3582
+    },
+    {
+      "id": "c10",
+      "code": "CUST010",
+      "name": "More Supermarket",
+      "address": "Secunderabad Station Road, Hyderabad",
+      "contactNumber": "9876543219",
+      "route": "Secunderabad Route",
+      "lat": 17.4399,
+      "lng": 78.4983
+    }
+  ],
+  "plans": [
+    {
+      "id": "aaba",
+      "planName": "Test1",
+      "userId": "u5",
+      "userName": "Anita Desai",
+      "startDate": "2026-02-13",
+      "endDate": "2026-02-14",
+      "customers": [
+        {
+          "id": "c9",
+          "code": "CUST009",
+          "name": "Heritage Fresh",
+          "address": "Kondapur X Roads, Hyderabad",
+          "contactNumber": "9876543218",
+          "route": "Kondapur Route",
+          "lat": 17.464,
+          "lng": 78.3582,
+          "status": "completed",
+          "orders": [],
+          "notes": "",
+          "visitTime": "2026-02-13T11:39:44.702Z"
+        }
+      ],
+      "status": "scheduled",
+      "createdAt": "2026-02-13T11:39:39.425Z"
+    },
+    {
+      "id": "bdf9",
+      "planName": "Test2",
+      "userId": "u1",
+      "userName": "Rajesh Kumar",
+      "startDate": "2026-02-13",
+      "endDate": "2026-02-13",
+      "customers": [
+        {
+          "id": "c10",
+          "code": "CUST010",
+          "name": "More Supermarket",
+          "address": "Secunderabad Station Road, Hyderabad",
+          "contactNumber": "9876543219",
+          "route": "Secunderabad Route",
+          "lat": 17.4399,
+          "lng": 78.4983,
+          "status": "zero_sales",
+          "orders": [],
+          "notes": "Full Stock",
+          "reason": "Stock Full",
+          "visitTime": "2026-02-13T11:44:24.919Z"
+        }
+      ],
+      "status": "scheduled",
+      "createdAt": "2026-02-13T11:40:45.042Z"
+    },
+    {
+      "id": "324f",
+      "planName": "Dairy",
+      "userId": "u3",
+      "userName": "Suresh Reddy",
+      "startDate": "2026-02-13",
+      "endDate": "2026-02-14",
+      "customers": [
+        {
+          "id": "c8",
+          "code": "CUST008",
+          "name": "Ratnadeep Super Market",
+          "address": "Banjara Hills Road No. 12, Hyderabad",
+          "contactNumber": "9876543217",
+          "route": "Banjara Hills Route",
+          "lat": 17.4132,
+          "lng": 78.4413,
+          "status": "completed",
+          "orders": [],
+          "notes": "",
+          "visitTime": "2026-02-13T11:49:15.372Z"
+        }
+      ],
+      "status": "scheduled",
+      "createdAt": "2026-02-13T11:47:37.571Z"
+    },
+    {
+      "id": "372b",
+      "planName": "Vegetables",
+      "userId": "u5",
+      "userName": "Anita Desai",
+      "startDate": "2026-02-15",
+      "endDate": "2026-02-16",
+      "customers": [
+        {
+          "id": "c6",
+          "code": "CUST006",
+          "name": "Metro General Store",
+          "address": "Begumpet Main Road, Hyderabad",
+          "contactNumber": "9876543215",
+          "route": "Begumpet Route",
+          "lat": 17.4447,
+          "lng": 78.4682
+        }
+      ],
+      "status": "scheduled",
+      "createdAt": "2026-02-13T11:51:18.838Z"
+    },
+    {
+      "id": "855d",
+      "planName": "Bluk",
+      "userId": "u2",
+      "userName": "Priya Sharma",
+      "startDate": "2026-02-13",
+      "endDate": "2026-02-14",
+      "customers": [
+        {
+          "id": "c1",
+          "code": "CUST001",
+          "name": "Super Mart",
+          "address": "Road No.4, Kukatpally, Hyderabad",
+          "contactNumber": "9876543210",
+          "route": "Kukatpally Route",
+          "lat": 17.4837,
+          "lng": 78.4087,
+          "status": "pending",
+          "orders": [],
+          "notes": ""
+        },
+        {
+          "id": "c2",
+          "code": "CUST002",
+          "name": "Daily Goods",
+          "address": "Road No.9, JNTU Road, Hyderabad",
+          "contactNumber": "9876543211",
+          "route": "Kukatpally Route",
+          "lat": 17.4948,
+          "lng": 78.3996,
+          "status": "pending",
+          "orders": [],
+          "notes": ""
+        },
+        {
+          "id": "c3",
+          "code": "CUST003",
+          "name": "Fresh Point",
+          "address": "Plot 34, Jubilee Hills Check Post, Hyderabad",
+          "contactNumber": "9876543212",
+          "route": "Jubilee Hills Route",
+          "lat": 17.4326,
+          "lng": 78.4071,
+          "status": "completed",
+          "orders": [],
+          "notes": "",
+          "visitTime": "2026-02-13T12:48:18.874Z"
+        },
+        {
+          "id": "c4",
+          "code": "CUST004",
+          "name": "City Grocers",
+          "address": "Hitech City Main Road, Madhapur, Hyderabad",
+          "contactNumber": "9876543213",
+          "route": "Madhapur Route",
+          "lat": 17.4486,
+          "lng": 78.3908,
+          "status": "pending",
+          "orders": [],
+          "notes": ""
+        },
+        {
+          "id": "c5",
+          "code": "CUST005",
+          "name": "Quick Stop",
+          "address": "DLF Cyber City, Gachibowli, Hyderabad",
+          "contactNumber": "9876543214",
+          "route": "Gachibowli Route",
+          "lat": 17.4401,
+          "lng": 78.3489,
+          "status": "pending",
+          "orders": [],
+          "notes": ""
+        }
+      ],
+      "status": "scheduled",
+      "createdAt": "2026-02-13T11:55:11.657Z"
+    },
+    {
+      "id": "acd5",
+      "planName": "Evng",
+      "routeCode": "RT126",
+      "userId": "u4",
+      "userName": "Vikram Singh",
+      "startDate": "2026-02-13",
+      "endDate": "2026-02-13",
+      "companyId": "cmp2",
+      "warehouseId": "wh3",
+      "vehicleId": "",
+      "customers": [
+        {
+          "id": "c3",
+          "code": "CUST003",
+          "name": "Fresh Point",
+          "address": "Plot 34, Jubilee Hills Check Post, Hyderabad",
+          "contactNumber": "9876543212",
+          "route": "Jubilee Hills Route",
+          "lat": 17.4326,
+          "lng": 78.4071
+        }
+      ],
+      "visitFrequency": "Weekly",
+      "status": "scheduled",
+      "createdAt": "2026-02-13T13:30:50.510Z"
+    }
+  ]
+}
