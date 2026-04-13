@@ -29,3 +29,8 @@ yarn-error.log*
 # Coverage
 coverage/
 **/coverage/
+
+# Local reference documents
+New-Screenshots-System Task_Ref.docx
+System Task_Ref.docx
+System Test Task Assignment-1.pdf
